@@ -190,6 +190,7 @@ Response:
 
 Extra endpoints:
 
+- `GET /` (homepage guide with quick usage instructions)
 - `GET /health`
 - `GET /docs`
 

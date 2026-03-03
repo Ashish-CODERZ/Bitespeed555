@@ -16,6 +16,18 @@ const createContact = async (data) => {
   });
 };
 
+describe("GET /", () => {
+  it("serves a homepage guide with identify endpoint instructions", async () => {
+    const response = await request(app).get("/");
+
+    expect(response.status).toBe(200);
+    expect(response.headers["content-type"]).toContain("text/html");
+    expect(response.text).toContain("Bitespeed Identity Reconciliation");
+    expect(response.text).toContain("/identify");
+    expect(response.text).toContain("application/json");
+  });
+});
+
 describe("POST /identify", () => {
   beforeAll(async () => {
     await prisma.$connect();
