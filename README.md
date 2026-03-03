@@ -53,7 +53,7 @@ DATABASE_URL="postgresql://USER:PASSWORD@ep-xxxx-xxxx-pooler.region.aws.neon.tec
 DIRECT_URL="postgresql://USER:PASSWORD@ep-xxxx-xxxx.region.aws.neon.tech/DB_NAME?sslmode=require&connect_timeout=15"
 ```
 
-## Run locally (JavaScript)
+## Run with npm (local)
 
 1. Install dependencies:
 
@@ -77,6 +77,26 @@ npm run prisma:db:push
 
 ```bash
 npm run start
+```
+
+## Run with Docker
+
+1. Build and start services:
+
+```bash
+docker compose up --build
+```
+
+2. Access service:
+
+- Home: `http://localhost:3000/`
+- Health: `http://localhost:3000/health`
+- API docs: `http://localhost:3000/docs`
+
+3. Stop services:
+
+```bash
+docker compose down
 ```
 
 ## Is Docker mandatory?
