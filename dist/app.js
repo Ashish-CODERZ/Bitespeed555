@@ -9,6 +9,7 @@ exports.app = void 0;
 const express_1 = __importDefault(require("express"));
 const pino_http_1 = __importDefault(require("pino-http"));
 const swagger_ui_express_1 = __importDefault(require("swagger-ui-express"));
+const home_routes_1 = require("./routes/home.routes");
 const health_routes_1 = require("./routes/health.routes");
 const identify_routes_1 = require("./routes/identify.routes");
 const errors_1 = require("./utils/errors");
@@ -26,6 +27,7 @@ app.use(
   swagger_ui_express_1.default.serve,
   swagger_ui_express_1.default.setup(openapi_1.openApiDocument)
 );
+app.use(home_routes_1.homeRouter);
 app.use(health_routes_1.healthRouter);
 app.use(identify_routes_1.identifyRouter);
 app.use((_req, res) => {
